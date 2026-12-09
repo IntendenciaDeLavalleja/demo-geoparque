@@ -4,7 +4,7 @@ import Photo from '../../components/brand/Photo.astro';
 import PhotoCredit from '../../components/brand/PhotoCredit.astro';
 import { FavoritesButton } from '../../components/islands/FavoritesButton';
 import { places } from '../../data/geosites';
-import { photoForDisplay } from '../../data/place-photos';
+import { editorialPhotoInventory, photoForDisplay } from '../../data/place-photos';
 import { placePhotoSizes } from '../../lib/image-sizing';
 import { detailPhotoPosition } from '../../lib/images';
 import { photoProfiles } from '../../lib/photo-profiles.mjs';
@@ -19,6 +19,9 @@ interface Props {
 }
 const { place } = Astro.props;
 const coverPhoto = photoForDisplay(place.id);
+const regionalPhoto = editorialPhotoInventory.find(
+  (photo) => photo.id === place.id && 'regionalContext' in photo && photo.regionalContext,
+);
 const { width: coverWidth, height: coverHeight } = photoProfiles['place-cover'];
 const coverSizes = placePhotoSizes(coverWidth, coverHeight);
 const coverPosition = detailPhotoPosition(coverPhoto.key);
@@ -29,7 +32,7 @@ const nearby = places
 const structuredData = [
   placeSchema(place),
   breadcrumbs([
-    { name: 'Inicio', path: '/inicio/' },
+    { name: 'Inicio', path: '/' },
     { name: 'Atlas del patrimonio', path: '/lugares/' },
     { name: place.name, path: `/lugares/${place.slug}/` },
   ]),
@@ -59,7 +62,7 @@ const structuredData = [
     <div class="detail-main">
       <PhotoCredit assetKey={coverPhoto.key} />
       <nav class="breadcrumbs" aria-label="Ubicación">
-        <a href="/inicio/">Inicio</a>
+        <a href="/">Inicio</a>
         <span>/</span>
         <a href="/lugares/">Atlas del patrimonio</a>
         <span>/</span>
@@ -74,6 +77,21 @@ const structuredData = [
       <div class="detail-grid">
         <div class="detail-body">
           <p class="detail-description">{place.intro}</p>
+          {regionalPhoto && (
+            <figure class="detail-context-photo" id="paisaje-regional">
+              <Photo
+                assetKey={regionalPhoto.key}
+                profile="editorial"
+                alt={regionalPhoto.alt}
+                sizes="(max-width: 900px) 92vw, 65vw"
+                class="reading-image"
+              />
+              <figcaption>
+                {regionalPhoto.caption}
+                <PhotoCredit assetKey={regionalPhoto.key} compact />
+              </figcaption>
+            </figure>
+          )}
           <section class="learning-note" aria-label="Claves para aprender">
             <span class="eyebrow">{learning.topic}</span>
             <h2>{learning.question}</h2>
@@ -132,7 +150,7 @@ const structuredData = [
           <a class="text-link" href="/explorar/">
             Volver al atlas ↗
           </a>
-          <a class="text-link" href="/inicio/#documentacion">
+          <a class="text-link" href="/#documentacion">
             Consultar los documentos fuente ↗
           </a>
         </aside>

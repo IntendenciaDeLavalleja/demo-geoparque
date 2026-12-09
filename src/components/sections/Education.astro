@@ -1,5 +1,6 @@
 ---
 import Photo from '../brand/Photo.astro';
+import PaperLandscape from '../brand/PaperLandscape.astro';
 import { learningActivities } from '../../data/environment';
 import { photoForAsset } from '../../data/place-photos';
 const landscape = photoForAsset('escuela')!;
@@ -7,10 +8,9 @@ const landscape = photoForAsset('escuela')!;
 
 <section aria-labelledby="education-title" class="section education" id="aprender">
   <div class="section-inner education-box">
-    <div class="education-text">
-      <div class="eyebrow">
-        <span class="chapter">02 /</span>Geoeducación y comunidad
-      </div>
+    <div class="education-text education-note paper-panel">
+      <PaperLandscape variant="hills" />
+      <div class="eyebrow">Geoeducación y comunidad</div>
       <h2 class="display" id="education-title">
         Un aula.
         <br />
@@ -88,7 +88,7 @@ const landscape = photoForAsset('escuela')!;
     ))}
     <p class="environment-source">
       Propuestas didácticas elaboradas para esta web a partir de los temas de la documentación
-      institucional. <a href="/inicio/#documentacion">Consultar las fuentes ↗</a>
+      institucional. <a href="/#documentacion">Consultar las fuentes ↗</a>
     </p>
   </div>
 </section>
